@@ -1,0 +1,7 @@
+# INIVA — Maison du Bien-Être (Rouen)
+# Site en ligne : https://ginodubuzz.github.io/iniva-rouen/ (adapter si domaine personnalisé).
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ginodubuzz.github.io/iniva-rouen/sitemap.xml
