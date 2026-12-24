@@ -1239,9 +1239,8 @@ p { text-wrap: pretty; }
 }
 .drink__temp::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #e0b15c; box-shadow: 0 0 0 3px rgba(224, 177, 92, 0.22); }
 .drink__temp--cold::before { background: #a9cbd8; box-shadow: 0 0 0 3px rgba(169, 203, 216, 0.22); }
-.drink__body { padding: 22px 24px 26px; }
-.drink__body h3 { color: var(--ivory); font-size: clamp(1.45rem, 1.8vw, 1.72rem); font-weight: 500; line-height: 1.1; }
-.drink__body p { margin-top: 11px; color: rgba(247, 241, 231, 0.68); font-size: 0.93rem; line-height: 1.68; }
+.drink__body { padding: 20px 24px 24px; }
+.drink__body h3 { color: var(--ivory); font-size: clamp(1.45rem, 1.8vw, 1.72rem); font-weight: 500; line-height: 1.15; }
 
 .accueil__note {
   display: flex;
@@ -2339,7 +2338,7 @@ html:not(.js) .header__cta { display: inline-flex; }
   .duo__text h3 { font-size: 1.62rem; }
 
   .drinks { grid-template-columns: 1fr; }
-  .drink__body { padding: 20px 22px 24px; }
+  .drink__body { padding: 18px 22px 22px; }
   .drink__body h3 { font-size: 1.72rem; }
 
   .gift__visual { padding-block: 18px; }

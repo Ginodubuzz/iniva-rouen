@@ -61,7 +61,7 @@ INIVA/
 └── assets/
     ├── fonts/                  6 fichiers WOFF2 auto-hébergés (Cormorant Garamond + Jost)
     ├── images/                 Images optimisées WebP/JPG/PNG + favicons + image Open Graph
-    └── originaux/              Les 11 visuels fournis, non retouchés (référence)
+    └── originaux/              Les 12 visuels fournis, non retouchés (référence)
 ```
 
 ### Visuels
@@ -73,7 +73,8 @@ INIVA/
 | `detail-wood-{560,864}.webp` | Vignette « La Maison » + visuel « Comment réserver » |
 | `portrait-cream-{240,480,768}.webp` | Avatars (hero, signature) |
 | `detail-candle-{640,997}.webp` | Appel à l'action final |
-| `drink-elixir|infusion|detox-{640,864}.webp` | Les trois boissons signature (recadrages sans texte incrusté) |
+| `drink-chaud-{640,864}.webp` | Les deux boissons chaudes (nouveau visuel commun, recadré sans logo ni texte incrusté) |
+| `drink-detox-{640,864}.webp` | L'Eau Botanique Détox (recadrage sans logo ni texte incrusté) |
 | `affiche-tarifs-{720,864}.webp` | Fenêtre « Voir l'affiche des tarifs » |
 | `logo-iniva-800.webp`, `logo-emblem.webp`, `logo-emblem-transparent.webp` | Logo, sceau du hero, carte cadeau |
 | `og-iniva.jpg` (1200×630) | Partage social (Open Graph / Twitter) |
@@ -113,7 +114,7 @@ Le numéro apparaît à plusieurs endroits, volontairement, pour que les liens f
 | Adresse exacte | `js/config.js` → `address` (reportée automatiquement dans les textes `data-iniva="address"`). Compléter aussi à la main : le JSON-LD `streetAddress` et la réponse FAQ JSON-LD de `index.html` (rechercher `xxxxxxxxx`). |
 | Prénom / nom de la praticienne | `js/config.js` → `practitionerName` (ou remplacer le texte directement dans `index.html`, section « La Maison »). |
 | Jours d'ouverture | Non renseignés (seuls les horaires 16h00–19h30 sont affichés). Ajouter si souhaité dans `js/config.js` (`hours`) et dans le JSON-LD `openingHoursSpecification` — à ne faire que si l'information est confirmée. |
-| Réseaux sociaux | `js/config.js` → `social.instagram` / `social.facebook`, et les `href` de secours dans `index.html` (pied de page). Retirer la note « Réseaux sociaux : remplacez xxxxxxxxx… » une fois les comptes renseignés, ou supprimer le bloc si INIVA n'a pas de réseaux. |
+| Réseaux sociaux | Instagram est renseigné : `https://www.instagram.com/iniva_maison_du_bien_etre/` (dans `js/config.js` → `social.instagram`, `js/main.js` et le lien de secours du pied de page `index.html`, plus `sameAs` du JSON-LD). Facebook n'est pas affiché tant qu'aucune URL n'est fournie (`social.facebook` vide) ; pour l'ajouter, compléter l'URL et réintroduire une icône `data-iniva="facebook"` dans le pied de page. |
 
 ### 4.2 Contenus à remplacer (emplacements visibles)
 

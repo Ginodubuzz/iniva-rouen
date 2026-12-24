@@ -20,8 +20,8 @@
     hoursShort: '16h – 19h30',
     practitionerName: 'xxxxxxxxx',
     social: {
-      instagram: 'https://www.instagram.com/xxxxxxxxx/',
-      facebook: 'https://www.facebook.com/xxxxxxxxx/'
+      instagram: 'https://www.instagram.com/iniva_maison_du_bien_etre/',
+      facebook: ''
     },
     analytics: { provider: '', domain: '' }
   };

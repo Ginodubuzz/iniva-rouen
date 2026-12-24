@@ -22,10 +22,10 @@ window.INIVA_CONFIG = {
   // Prénom / nom affiché sous le portrait (provisoire)
   practitionerName: 'xxxxxxxxx',
 
-  // Réseaux sociaux (remplacer xxxxxxxxx par le compte, ou retirer le bloc dans index.html)
+  // Réseaux sociaux (Instagram renseigné ; pour ajouter Facebook, compléter l'URL ci-dessous)
   social: {
-    instagram: 'https://www.instagram.com/xxxxxxxxx/',
-    facebook: 'https://www.facebook.com/xxxxxxxxx/'
+    instagram: 'https://www.instagram.com/iniva_maison_du_bien_etre/',
+    facebook: ''
   },
 
   // Analyse d'audience facultative, sans cookies.
