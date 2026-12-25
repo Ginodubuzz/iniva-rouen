@@ -48,7 +48,7 @@ GitHub Pages republie automatiquement le site en une à deux minutes. Le dossier
 
 ```text
 INIVA/
-├── index.html                  Page unique (hero, La Maison, 10 rituels, accueil, bon cadeau, avis, étapes, FAQ, CTA, footer)
+├── index.html                  Page unique (hero, La Maison, 10 rituels, relaxologie, accueil, bon cadeau, avis, étapes, FAQ, CTA, footer)
 ├── mentions-legales.html       Mentions légales (placeholders juridiques)
 ├── confidentialite.html        Politique de confidentialité (RGPD, WhatsApp, cookies, droits)
 ├── robots.txt                  Indexation + URL du sitemap (GitHub Pages)
@@ -72,7 +72,7 @@ INIVA/
 | `portrait-blanc-{560,768}.webp` | Section « La Maison » (portrait principal, photo en pull blanc — même original que les avatars) |
 | `detail-wood-{560,864}.webp` | Vignette « La Maison » + visuel « Comment réserver » |
 | `portrait-cream-{240,480,768}.webp` | Avatars (hero, signature) |
-| `detail-candle-{640,997}.webp` | Appel à l'action final |
+| `detail-candle-{640,997}.webp` | Visuel « Relaxologie — Les Parenthèses INIVA » (arche) + appel à l'action final |
 | `drink-chaud-{640,864}.webp` | Les deux boissons chaudes (nouveau visuel commun, recadré sans logo ni texte incrusté) |
 | `drink-detox-{640,864}.webp` | L'Eau Botanique Détox (recadrage sans logo ni texte incrusté) |
 | `affiche-tarifs-{720,864}.webp` | Fenêtre « Voir l'affiche des tarifs » |
@@ -145,7 +145,7 @@ Le site est actuellement en ligne à l'adresse **https://ginodubuzz.github.io/in
    - `robots.txt` et `sitemap.xml` (ajuster aussi `lastmod` au format `AAAA-MM-JJ`).
    Penser aussi à mettre à jour l'image `og:image` (`assets/images/og-iniva.jpg`) si le visuel de partage change.
 2. Déclarer le site sur **Google Search Console** et créer / réclamer la fiche **Google Business Profile** (catégorie, adresse, horaires 16h00–19h30, lien WhatsApp, photos, description reprenant « Prestations de bien-être et de confort, non médicales »).
-3. Le JSON-LD de `index.html` décrit déjà `HealthAndBeautyBusiness` (adresse, téléphone, catalogue des 10 rituels + option Duo) et une `FAQPage`. Vérifiez ces données avec le test des résultats enrichis de Google après mise en ligne. `HealthAndBeautyBusiness` est un type approprié pour une activité de bien-être non médicale ; ne pas utiliser `MedicalBusiness` ni de mentions de soins médicaux.
+3. Le JSON-LD de `index.html` décrit déjà `HealthAndBeautyBusiness` (adresse, téléphone, catalogue des 10 rituels + option Duo + 4 formules de relaxologie) et une `FAQPage`. Vérifiez ces données avec le test des résultats enrichis de Google après mise en ligne. `HealthAndBeautyBusiness` est un type approprié pour une activité de bien-être non médicale ; ne pas utiliser `MedicalBusiness` ni de mentions de soins médicaux.
 4. Une fois le domaine en HTTPS actif, contrôlez que l'image `og-iniva.jpg` est bien accessible à l'URL indiquée (elle sert aux aperçus WhatsApp / réseaux).
 
 ---
@@ -176,7 +176,16 @@ Les prestations sont volontairement écrites **en dur dans le HTML** pour rester
 4. `js/main.js` → `SERVICES` (durée et prix utilisés pour composer le message WhatsApp). La clé doit être **exactement** le `value` de l'option et le `data-service`.
 5. `assets/originaux/affiche-tarifs.jpg` et `assets/images/affiche-tarifs-*.webp` si l'affiche imprimée doit refléter les nouveaux tarifs (l'image n'est pas générée automatiquement).
 
-> Après modification des tarifs, pensez à mettre à jour `meta description`, `og:description` si les montants y figurent (ce n'est pas le cas aujourd'hui) et le JSON-LD `priceRange` (« 40 € – 90 € »).
+> Après modification des tarifs, pensez à mettre à jour `meta description`, `og:description` si les montants y figurent (ce n'est pas le cas aujourd'hui) et le JSON-LD `priceRange` (« 20 € – 90 € »).
+
+### Relaxologie — Les Parenthèses INIVA (`#relaxologie`)
+
+La section `#relaxologie` (entre « Les rituels » et « L'accueil ») présente la relaxation guidée : introduction, déroulement d'une séance en 5 temps et 4 formules de 45 minutes (individuelle 50 €, duo 35 €/personne soit 70 €, groupe 20 €/personne, petit groupe privatif 20 €/personne pour 4 à 6 participantes). Chaque formule porte un bouton **« Réserver ma parenthèse »** :
+
+- c'est un lien direct `https://wa.me/33746425738?text=...` (sans `target="_blank"`) avec le message prérempli : « Bonjour INIVA, je souhaite obtenir des renseignements et réserver une séance de relaxation guidée. Merci de me communiquer vos disponibilités. » ;
+- il n'ouvre pas la fenêtre de réservation des rituels : le message reste identique pour les 4 formules, comme demandé ;
+- pour modifier un tarif ou une description, éditez la carte `<article class="formule">` correspondante dans `index.html`, ainsi que l'offre correspondante du JSON-LD `hasOfferCatalog` ;
+- le visuel réutilise `assets/images/detail-candle-{640,997}.webp` (figurine de méditation et bougie) ; aucun nouveau fichier image n'a été ajouté.
 
 Les trois boissons signature sont dans `#accueil` (texte, photos recadrées et carte illustrée). Elles sont présentées comme **offertes et incluses**, jamais comme des produits payants.
 
@@ -186,7 +195,7 @@ Les trois boissons signature sont dans `#accueil` (texte, photos recadrées et c
 
 - **Zéro dépendance, zéro build** : HTML sémantique, CSS avec variables et `clamp()`, JavaScript vanilla en IIFE.
 - **Polices auto-hébergées** : Cormorant Garamond (romain et italique) et Jost, sous licence SIL Open Font License ; sous-ensembles latin et latin-ext, `font-display: swap`, préchargement des trois fichiers principaux.
-- **Icônes** : sprite SVG inline de 36 icônes Lucide (licence ISC), aucune requête externe.
+- **Icônes** : sprite SVG inline de 38 icônes Lucide (licence ISC), aucune requête externe.
 - **Animations** : apparitions au défilement via `IntersectionObserver`, respect de `prefers-reduced-motion`, fil d'or de progression, zoom très lent du hero, sceau tournant.
 - **Accessibilité** : lien d'évitement, contrastes renforcés, focus visibles (or clair sur fonds sombres), cibles tactiles ≥ 44 px, `aria-*` sur les boutons de menu et fenêtres, fermeture des fenêtres par Échap ou clic sur le fond, FAQ native `<details>`, images décoratives `alt=""` et images utiles décrites.
 - **Sans JavaScript** : tout le contenu est visible, tous les boutons WhatsApp / téléphone fonctionnent, la FAQ native reste utilisable ; seules la fenêtre guidée et la question libre sont indisponibles (message `<noscript>`).
@@ -207,6 +216,7 @@ Le site a été contrôlé dans Chromium (Playwright) de 320 px à 1920 px (320,
 - fenêtre de réservation : préselection du rituel, champs facultatifs, validation date/heure, mode bon cadeau, génération du message, bouton de secours, copie du message, fermeture par croix / Échap / clic sur le fond, verrouillage du défilement ;
 - formulaire de question (chips, validation, lien de secours), FAQ (une seule réponse ouverte), affiche des tarifs ;
 - menu mobile (ouverture, lien ancre, réservation depuis le menu) ;
+- section Relaxologie : lien « RELAXOLOGIE » dans le menu principal et le menu mobile, 5 étapes, 4 formules avec tarifs, liens WhatsApp préremplis identiques, absence de débordement de 320 px à 1440 px, chargement du visuel et affichage sans JavaScript ;
 - pages légales sur ordinateur et mobile (sommaire, ancres, tableaux déroulants).
 
 Refaites un contrôle visuel après toute modification de contenu important.
