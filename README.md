@@ -69,7 +69,7 @@ INIVA/
 | Fichier optimisé | Usage sur le site |
 | --- | --- |
 | `interior-{800,1152}.webp` | Hero (arche) + préchargement |
-| `portrait-interior-{560,864}.webp` | Section « La Maison » (portrait principal) |
+| `portrait-blanc-{560,768}.webp` | Section « La Maison » (portrait principal, photo en pull blanc — même original que les avatars) |
 | `detail-wood-{560,864}.webp` | Vignette « La Maison » + visuel « Comment réserver » |
 | `portrait-cream-{240,480,768}.webp` | Avatars (hero, signature) |
 | `detail-candle-{640,997}.webp` | Appel à l'action final |
